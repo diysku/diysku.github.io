@@ -30,6 +30,8 @@ jobs:
       run: pnpm install
       
     - name: Build project
+      env:
+        VITE_ENABLE_MOCKS: true
       run: pnpm build:hash-router
 
     - name: Add nojekyll file
