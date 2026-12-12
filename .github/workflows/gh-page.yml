@@ -16,6 +16,7 @@ jobs:
         repository: ${{ secrets.SOURCE_REPOSITORY }}
         ref: main
         token: ${{ secrets.SOURCE_TOKEN }}
+        persist-credentials: false
         
     - name: Use Node.js 26
       uses: actions/setup-node@v3
