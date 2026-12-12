@@ -1,0 +1,1 @@
+function e(e){return new Promise(t=>{setTimeout(t,e)})}function t(){return e(120+Math.random()*160)}function n(e){return JSON.parse(JSON.stringify(e))}export{t as n,n as t};

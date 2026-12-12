@@ -1,0 +1,1 @@
+import{Ct as e,Hr as t,Sr as n,Ur as r,lr as i,pr as a}from"./index-DdPkgPu_.js";var o=a({__name:`Skeleton`,props:{class:{}},setup(a){return(a,o)=>(n(),i(`div`,{class:r(t(e)(`animate-pulse rounded-2xl bg-ink/[0.06]`,a.$props.class))},null,2))}});export{o as t};

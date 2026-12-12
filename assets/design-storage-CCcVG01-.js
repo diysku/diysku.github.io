@@ -1,0 +1,1 @@
+import{Vn as e}from"./index-DdPkgPu_.js";function t(t){return e.post(`/api/designs`,t)}function n(t){return e.get(`/api/designs/${encodeURIComponent(t)}`)}function r(t){return e.delete(`/api/designs/${encodeURIComponent(t)}`)}function i(){return e.get(`/api/designs`)}export{t as i,n,i as r,r as t};
