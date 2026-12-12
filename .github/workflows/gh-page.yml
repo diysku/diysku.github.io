@@ -42,4 +42,5 @@ jobs:
       with:
         publish_dir: dist
         target_branch: gh-pages
+        repository: vibedou/diysku
         token: ${{ github.token }}
