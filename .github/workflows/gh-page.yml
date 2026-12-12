@@ -40,6 +40,6 @@ jobs:
     - name: Publish to gh-pages branch
       uses: chihqiang/gh-pages-action@main
       with:
-        publish_dir: public
+        publish_dir: dist
         target_branch: gh-pages
         token: ${{ github.token }}
