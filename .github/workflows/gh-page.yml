@@ -1,0 +1,45 @@
+name: gh-page
+
+on:
+ workflow_dispatch:
+
+permissions:
+  contents: write
+  
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Clone public repo via HTTPS
+      uses: chihqiang/checkout-action@main
+      with:
+        repository: ${{ secrets.SOURCE_REPOSITORY }}
+        ref: main
+        token: ${{ secrets.SOURCE_TOKEN }}
+        
+    - name: Use Node.js 26
+      uses: actions/setup-node@v3
+      with:
+        node-version: 26
+        
+    - name: Install pnpm
+      run: npm install -g pnpm@12.16.1
+
+    - name: Install dependencies
+      run: pnpm install
+      
+    - name: Build project
+      run: pnpm build
+
+    - name: Add nojekyll file
+      run: touch dist/.nojekyll
+      
+    - name: Verify dist contents
+      run: ls -al dist
+      
+    - name: Publish to gh-pages branch
+      uses: chihqiang/gh-pages-action@main
+      with:
+        publish_dir: public
+        target_branch: gh-pages
+        token: ${{ github.token }}
